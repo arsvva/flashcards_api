@@ -31,3 +31,4 @@ def get_card(card_id: int):
         if c.id == card_id:
             return c
     raise HTTPException(status_code=404, detail="Card not found")
+# test
