@@ -1,0 +1,57 @@
+name: Deploy Docs and Docker Image
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # СБОРКА И ПУБЛИКАЦИЯ DOCKER-ОБРАЗА В GHCR
+      - name: Log in to the Container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          # Имя образа формируется как ghcr.io/username/repo-name
+          tags: ghcr.io/${{ github.repository }}:latest
+
+      # ГЕНЕРАЦИЯ OPENAPI.JSON И ПУБЛИКАЦИЯ САЙТА
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies and generate openapi.json
+        run: |
+          pip install -r requirements.txt
+          python -c "from main import app; import json; print(json.dumps(app.openapi()))" > docs/openapi.json
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'docs'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
