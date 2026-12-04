@@ -4,6 +4,17 @@ from typing import List
 
 app = FastAPI(title="Flashcards API", description="Простое API для карточек")
 
+from fastapi.middleware.cors import
+CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], #Разрешаем всем
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # Временная база данных в памяти
 db = []
 
