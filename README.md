@@ -23,11 +23,12 @@ REST API для приложения «Карточки для запомина�
 Для запуска сервера вам потребуется установленный Docker.
 
 1. Скачайте образ из GitHub Container Registry:
-```bash
 docker pull ghcr.io/arsvva/flashcards_api:latest
+
 2. Запустите контейнер, пробросив порт 8000:‌
 docker run -p 8000:8000 ghcr.io/arsvva/flashcards_api:latest
  
+
 ## Сервер будет доступен по адресу: http://localhost:8000
  
 ## Документация API (Swagger UI)
@@ -59,4 +60,4 @@ pytest
   * test_main.py — файл с автоматическими тестами (TestClient).
   * requirements.txt — список зависимостей.
   * Dockerfile — инструкция для сборки Docker-образа.
-• .github/workflows/ — конфигурации пайплайнов CI/CD.
+  *.github/workflows/ — конфигурации пайплайнов CI/CD.
