@@ -25,3 +25,38 @@ REST API для приложения «Карточки для запомина�
 1. Скачайте образ из GitHub Container Registry:
 ```bash
 docker pull ghcr.io/arsvva/flashcards_api:latest
+2. Запустите контейнер, пробросив порт 8000:‌
+docker run -p 8000:8000 ghcr.io/arsvva/flashcards_api:latest
+ 
+## Сервер будет доступен по адресу: http://localhost:8000
+ 
+## Документация API (Swagger UI)
+ 
+Автоматически сгенерированная документация опубликована на GitHub Pages:
+  https://arsvva.github.io/flashcards_api/
+ 
+## CI/CD (GitHub Actions)
+ 
+В репозитории настроены два пайплайна в директории .github/workflows:
+  * test.yml (Запуск тестов) — срабатывает при создании Pull Request. Устанавливает зависимости и запускает pytest, гарантируя, что в основную ветку не попадет сломанный код.
+  * deploy.yml (Публикация) — срабатывает при пуше в ветку main. Выполняет три задачи:
+     1. Собирает Docker-образ и публикует его в ghcr.io.
+     2. Генерирует файл openapi.json.
+     3. Публикует Swagger UI на GitHub Pages.
+
+## Локальный запуск и тестирование (для разработки)
+1. Установите зависимости:‌
+pip install -r requirements.txt
+‌
+2. Запустите сервер:‌
+uvicorn main:app --reload
+‌
+3. Запустите тесты:‌
+pytest
+ 
+## Структура проекта
+  * main.py — основной код приложения (FastAPI).
+  * test_main.py — файл с автоматическими тестами (TestClient).
+  * requirements.txt — список зависимостей.
+  * Dockerfile — инструкция для сборки Docker-образа.
+• .github/workflows/ — конфигурации пайплайнов CI/CD.
