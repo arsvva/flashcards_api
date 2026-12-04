@@ -4,8 +4,7 @@ from typing import List
 
 app = FastAPI(title="Flashcards API", description="Простое API для карточек")
 
-from fastapi.middleware.cors import
-CORSMiddleware
+from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
     CORSMiddleware,
